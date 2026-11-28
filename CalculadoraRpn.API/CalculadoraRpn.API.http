@@ -1,0 +1,68 @@
+@base = http://localhost:5104/api/calculadora
+@id = 00000000-0000-0000-0000-000000000000
+
+### 200, resultado 7
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "3 4 +"}
+
+### 200, resultado 14
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "5 1 2 + 4 * + 3 -"}
+
+### 200, resultado 8
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "2 3 ^"}
+
+### 200, resultado 2.5
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "10 4 /"}
+
+### 400, división entre cero
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "4 0 /"}
+
+### 400, operandos insuficientes
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "3 +"}
+
+### 400, valores sobrantes
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "1 2"}
+
+### 400, token desconocido
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": "abc"}
+
+### 400, validación del DTO
+POST {{base}}/evaluar
+Content-Type: application/json
+
+{"expresion": ""}
+
+### Historial
+GET {{base}}/operaciones
+
+### Operadores
+GET {{base}}/operadores
+
+### Detalle (reemplazar @id con el identificador de una operación)
+GET {{base}}/operaciones/{{id}}
+
+### Eliminar
+DELETE {{base}}/operaciones/{{id}}

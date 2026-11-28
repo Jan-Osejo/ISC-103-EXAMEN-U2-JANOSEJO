@@ -1,10 +1,24 @@
+using Microsoft.AspNetCore.Mvc;
+using CalculadoraRpn.API.Dtos.Common;
 using CalculadoraRpn.API.Database;
 using Microsoft.EntityFrameworkCore;
 using CalculadoraRpn.API.Operators;
 using CalculadoraRpn.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllers();
+builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var error = context.ModelState.Values.SelectMany(v => v.Errors).FirstOrDefault();
+        var mensaje = string.IsNullOrWhiteSpace(error?.ErrorMessage)
+            ? "El cuerpo de la solicitud es inválido." : error.ErrorMessage;
+        return new BadRequestObjectResult(new ResponseDto<object>
+        {
+            StatusCode = 400, Status = false, Message = mensaje
+        });
+    };
+});
 builder.Services.AddTransient<IOperador, Suma>();
 builder.Services.AddTransient<IOperador, Resta>();
 builder.Services.AddTransient<IOperador, Multiplicacion>();
