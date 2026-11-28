@@ -1,3 +1,5 @@
+using CalculadoraRpn.API.Database;
+using Microsoft.EntityFrameworkCore;
 using CalculadoraRpn.API.Operators;
 using CalculadoraRpn.API.Services;
 
@@ -11,6 +13,10 @@ builder.Services.AddTransient<IOperador, Potencia>();
 
 // Transient: cada servicio recibe un motor independiente y la pila vive solo durante Evaluar.
 builder.Services.AddTransient<IRpnService, RpnService>();
+
+builder.Services.AddDbContext<CalculadoraDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("CalculadoraConnection")));
+builder.Services.AddTransient<IOperacionService, OperacionService>();
 
 var app = builder.Build();
 app.MapControllers();
